@@ -1,0 +1,464 @@
+/* ================= NAVBAR WRAPPER =================== */
+.navbar-container {
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+/* ================= Container =================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 75px;
+}
+
+#logo img {
+    height: 46px;
+    width: auto;
+}
+
+/* ================= Navigation Menu =================== */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 26px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 0;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Hover underline effect */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #007bff;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* Active menu style */
+nav ul li a.active {
+    color: #007bff;
+}
+
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* ================= Mobile Menu Toggle =================== */
+.primary-menu-trigger {
+    display: none;
+    width: 30px;
+    cursor: pointer;
+}
+
+.primary-menu-trigger span {
+    display: block;
+    height: 3px;
+    margin: 6px 0;
+    background: #333;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+/* Hamburger animation when active */
+nav.active ~ .primary-menu-trigger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+}
+nav.active ~ .primary-menu-trigger span:nth-child(2) {
+    opacity: 0;
+}
+nav.active ~ .primary-menu-trigger span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ================= Responsive =================== */
+@media (max-width: 992px) {
+    nav ul {
+        position: absolute;
+        top: 75px;
+        right: 0;
+        width: 240px;
+        background: #fff;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+        flex-direction: column;
+        padding: 18px 0;
+        gap: 0;
+        display: none;
+        z-index: 99999;
+    }
+
+    nav ul li {
+        padding: 12px 20px;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+    }
+
+    .primary-menu-trigger {
+        display: block;
+    }
+
+    /* Show menu */
+    nav.active ul {
+        display: flex;
+    }
+}
+
+/* ================= Footer =================== */
+/* ==================== FOOTER MAIN ==================== */
+.footer {
+    background: #111;
+    color: #ccc;
+    padding: 60px 20px 30px;
+    font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+/* Column Titles */
+.footer-title {
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.footer-heading {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.footer-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #bbb;
+}
+
+/* Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #bbb;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 4px;
+}
+
+/* Social Icons */
+.footer-social a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 20px;
+    margin-right: 12px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #007bff;
+}
+
+/* Bottom Area */
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================== Home section ==================== */
+/* ================= HERO SECTION ================= */
+.hero-section {
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn-primary {
+    background-color: #ffffff;
+    color: #182848;
+    padding: 12px 28px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #f0f0f0;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-section {
+    padding: 80px 20px;
+    background-color: #f9f9f9;
+}
+
+.about-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+}
+
+.about-image {
+    flex: 1 1 45%;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.about-text {
+    flex: 1 1 50%;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.about-text ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+/* ================= ACTIVITIES SECTION ================= */
+.activities-section {
+    padding: 80px 20px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.activities-section h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.activity-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    background-color: #f1f1f1;
+    padding: 25px;
+    border-radius: 12px;
+    width: 280px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 15px;
+    color: #555;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+    .about-container {
+        flex-direction: column;
+    }
+
+    .activity-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ================= report & publications ================= */
+
+/* ============== REPORTS SECTION ============== */
+.reports-section {
+    padding: 80px 20px;
+    background-color: #f9f9f9;
+    font-family: "Poppins", sans-serif;
+}
+
+.reports-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.reports-container h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+    font-weight: 600;
+}
+
+/* Cards Layout */
+.report-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* Individual Report Card */
+.report-card {
+    background-color: #fff;
+    padding: 25px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s ease;
+}
+
+.report-card:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.report-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.report-card .summary {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.report-card .meta {
+    font-size: 14px;
+    color: #777;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.btn-download {
+    text-align: center;
+    padding: 10px 18px;
+    background-color: #007bff;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-download:hover {
+    background-color: #0056b3;
+}
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 992px) {
+    .report-cards {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .report-card {
+        width: 100%;
+    }
+}
